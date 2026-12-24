@@ -30,6 +30,7 @@
   h1 { font: 800 clamp(36px, 10vw, 56px)/1.05 var(--cond); text-transform: uppercase; letter-spacing: .5px; margin: 0; }
   .tag { margin: 6px 0 0; color: var(--muted); font-size: 19px; }
   .game {
+    position: relative;
     display: flex;
     gap: 18px;
     align-items: center;
@@ -39,26 +40,33 @@
     border: 4px solid var(--ink);
     border-radius: 22px;
     box-shadow: 0 7px 0 var(--ink);
-    color: var(--ink);
-    text-decoration: none;
   }
-  .game:active { transform: translateY(3px); box-shadow: 0 4px 0 var(--ink); }
+  .game:has(h2 a:active) { transform: translateY(3px); box-shadow: 0 4px 0 var(--ink); }
   .game img { flex: 0 0 auto; width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 0 0 3px var(--ink); }
   .game h2 { font: italic 800 27px/1.1 var(--cond); text-transform: uppercase; margin: 0 0 4px; }
+  /* The title's link covers the whole card; the App Store link lies above it. */
+  .game h2 a { color: var(--ink); text-decoration: none; }
+  .game h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
   .game p { margin: 0; }
-  .soon {
+  .store {
+    position: relative;
     display: inline-block;
-    margin-top: 10px;
-    padding: 3px 12px;
-    border: 2px solid var(--ink);
+    margin-top: 12px;
+    padding: 8px 18px;
+    border: 3px solid var(--ink);
     border-radius: 999px;
     background: var(--yellow);
-    font-size: 14px;
+    color: var(--ink);
+    font-size: clamp(14px, 4.4vw, 16px);
     font-weight: 700;
+    text-align: center;
+    text-decoration: none;
   }
+  .store:active { transform: translateY(2px); }
   .contact { margin: 0 0 40px; }
   footer.wrap { padding-bottom: 44px; color: var(--muted); font-size: 15px; }
-  @media (max-width: 400px) {
+  /* On every phone the icon stands above the text, so the App Store link stays on one line. */
+  @media (max-width: 480px) {
     .game { flex-direction: column; align-items: flex-start; }
   }
 </style>
@@ -70,14 +78,14 @@
 </header>
 
 <main class="wrap">
-  <a class="game" href="crosstown-traffic/">
+  <div class="game">
     <img src="crosstown-traffic/img/icon.png" alt="" width="96" height="96">
     <div>
-      <h2>Crosstown Traffic</h2>
+      <h2><a href="crosstown-traffic/">Crosstown Traffic</a></h2>
       <p>Tap the roads, beat the jam! Be the traffic officer: keep the cars moving and clear the way for sirens.</p>
-      <span class="soon">Coming soon to the App Store</span>
+      <a class="store" href="https://apps.apple.com/app/id6840021881">Download from the App&nbsp;Store</a>
     </div>
-  </a>
+  </div>
 
   <p class="contact">Questions about a game? Write to <a href="mailto:support@musatov.ca">support@musatov.ca</a>.</p>
 </main>
